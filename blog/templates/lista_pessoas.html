@@ -1,49 +1,49 @@
 {% extends 'base.html' %}
 
-{% block title %}Lista de Pessoas{% endblock %}
+{% block title %}Pessoas e Endereços{% endblock %}
 
 {% block content %}
 <div class="card shadow mt-4">
-    <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
-        <h3 class="mb-0">Cadastro</h3>
-        <a href="/admin/core/pessoa/add/" class="btn btn-light btn-sm" target="_blank">
-            + Adicionar Nova
-        </a>
+    <div class="card-header bg-primary text-white">
+        <h3> Pessoas, Usuários e Endereços</h3>
     </div>
     <div class="card-body">
-        <div class="table-responsive">
-            <table class="table table-hover table-bordered">
-                <thead class="table-dark">
-                    <tr>
-                        <th>Nome</th>
-                        <th>CPF</th>
-                        <th>E-mail</th>
-                        <th>Telefone</th>
-                        <th>Nascimento</th>
-                        <th>Bairro</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for p in pessoas %}
-                    <tr>
-                        <td>{{ p.nome }}</td>
-                        <td>{{ p.cpf }}</td>
-                        <td>{{ p.email }}</td>
-                        <td>{{ p.telefone }}</td>
-                        <td>{{ p.data_nascimento|date:"d/m/Y" }}</td>
-                        <td>{{ p.bairro }}</td>
-                    </tr>
-                    {% empty %}
-                    <tr>
-                        <td colspan="6" class="text-center p-4">
-                            <p class="text-muted">Nenhuma pessoa cadastrada.</p>
-                            <a href="/admin/" class="btn btn-primary" target="_blank">Cadastro pelo admin</a>
-                        </td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Nome da Pessoa</th>
+                    <th>Usuário do Sistema (Login)</th>
+                    <th>Endereço(s) Cadastrado(s)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in pessoas %}
+                <tr>
+                    <td>{{ p.nome }}</td>
+                    
+                    <td>
+                        {% if p.usuario %}
+                            <span class="badge bg-success">{{ p.usuario.username }}</span>
+                        {% else %}
+                            <span class="text-muted text-small">Sem usuário vinculado</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% for end in p.endereco_set.all %}
+                            <div class="mb-1 border-bottom pb-1">
+                                 {{ end.rua }}, {{ end.numero }} - {{ end.bairro }}
+                                <br>
+                                <small class="text-muted">{{ end.cidade }}/{{ end.estado }} - {{ end.cep }}</small>
+                            </div>
+                        {% empty %}
+                            <span class="text-danger small">Endereço não cadastrado</span>
+                        {% endfor %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
     </div>
 </div>
 {% endblock %}
