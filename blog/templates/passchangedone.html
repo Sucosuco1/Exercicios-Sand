@@ -1,0 +1,31 @@
+<!-- Exercicio 1 -->
+{% extends 'base.html' %}
+
+{% block title %}Senha Alterada{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card text-center border-success mb-3 shadow-sm">
+            <div class="card-header bg-success text-white">
+                Sucesso!
+            </div>
+            <div class="card-body py-5">
+                <h3 class="card-title text-success mb-3">Sua senha foi alterada!</h3>
+                <p class="card-text">
+                    Sua conta está segura. Você pode continuar navegando tranquilamente.
+                </p>
+                
+                <div class="mt-4">
+                    <a href="{% url 'profile' %}" class="btn btn-primary">
+                        Voltar ao Perfil
+                    </a>
+                    <a href="{% url 'home' %}" class="btn btn-outline-secondary ms-2">
+                        Ir para Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

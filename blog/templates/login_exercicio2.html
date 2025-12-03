@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Login Exercício 2{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow-lg border-0 rounded-3">
+            <div class="card-header bg-primary text-white text-center py-3">
+                <h4 class="mb-0"> Login (exercicio 2)</h4>
+            </div>
+            
+            <div class="card-body p-4">
+                
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <p class="text-muted text-center mb-4">
+                    Digite seus dados. Eles aparecerão no terminal do servidor.
+                </p>
+
+                <form method="post" action="{% url 'login' %}">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="id_username" class="form-label fw-bold">Usuário</label>
+                        <input type="text" name="username" class="form-control" id="id_username" placeholder="Seu username" required autofocus>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="id_password" class="form-label fw-bold">Senha</label>
+                        <input type="password" name="password" class="form-control" id="id_password" placeholder="Sua senha" required>
+                    </div>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            Entrar no Sistema
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="card-footer text-center py-3 bg-light">
+                <small>Não tem conta? <a href="{% url 'signup' %}">Cadastre-se</a></small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

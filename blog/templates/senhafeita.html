@@ -1,0 +1,24 @@
+<!-- Exercicio 1 -->
+{% extends 'base.html' %}
+
+{% block title %}E-mail Enviado{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="alert alert-success shadow" role="alert">
+            <h4 class="alert-heading">Verifique seu e-mail!</h4>
+            <p>
+                Será enviado instruções de como definir sua nova senha para o endereço de e-mail fornecido (se ele existir no sistema).
+            </p>
+            <hr>
+            <p class="mb-0">
+                Se não receber o e-mail em alguns minutos, verifique a caixa de spam.
+            </p>
+        </div>
+        <div class="text-center mt-3">
+             <a href="{% url 'login' %}" class="btn btn-outline-primary">Voltar ao Login</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

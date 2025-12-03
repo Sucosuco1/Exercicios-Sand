@@ -1,0 +1,22 @@
+<!-- Exercicio 1 -->
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-4">
+        <h2>Login</h2>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="mb-3">
+                    <label class="form-label">{{ field.label }}</label>
+                    <input type="{{ field.field.widget.input_type }}" 
+                           name="{{ field.name }}" 
+                           class="form-control">
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">Entrar</button>
+        </form>
+        <p class="mt-2"><a href="{% url 'password_reset' %}">Esqueci minha senha</a></p>
+    </div>
+</div>
+{% endblock %}

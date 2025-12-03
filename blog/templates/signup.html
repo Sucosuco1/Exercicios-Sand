@@ -1,0 +1,74 @@
+<!-- Exercicio 1 -->
+{% extends 'base.html' %}
+
+{% block title %}Cadastrar-se{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-lg border-0 rounded-3">
+            
+            <div class="card-header bg-success text-white text-center py-3">
+                <h4 class="mb-0">Criar Nova Conta</h4>
+            </div>
+
+            <div class="card-body p-4">
+                <p class="text-center text-muted mb-4">
+                    Preencha os dados
+                </p>
+
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger" role="alert">
+                            {% for error in form.non_field_errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    {% for field in form %}
+                        <div class="mb-3">
+                            <label for="{{ field.id_for_label }}" class="form-label fw-bold">
+                                {{ field.label }}
+                            </label>
+                            
+                            <input type="{{ field.field.widget.input_type }}" 
+                                   name="{{ field.name }}" 
+                                   id="{{ field.id_for_label }}"
+                                   class="form-control {% if field.errors %}is-invalid{% endif %}"
+                                   {% if field.field.required %}required{% endif %}>
+                            
+                            {% if field.help_text %}
+                                <div class="form-text small text-muted fst-italic">
+                                    {{ field.help_text|safe }}
+                                </div>
+                            {% endif %}
+
+                            {% for error in field.errors %}
+                                <div class="invalid-feedback">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-success btn-lg">
+                             Cadastrar
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card-footer text-center py-3 bg-light">
+                <small class="text-muted">Já tem uma conta?</small>
+                <a href="{% url 'login' %}" class="fw-bold text-success text-decoration-none">
+                    Faça Login aqui
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

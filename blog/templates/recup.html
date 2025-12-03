@@ -1,0 +1,46 @@
+<!-- Exercicio 1 -->
+{% extends 'base.html' %}
+
+{% block title %}Recuperar Senha{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow">
+            <div class="card-header bg-warning text-dark">
+                <h4 class="mb-0">Esqueceu sua senha?</h4>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">
+                    Digite seu e-mail abaixo e enviaremos instruções para você definir uma nova senha.
+                </p>
+
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="id_email" class="form-label">Endereço de E-mail</label>
+                        <input type="email" name="email" autocomplete="email" required 
+                               class="form-control" id="id_email" 
+                               placeholder="exemplo@email.com">
+                        {% if form.email.errors %}
+                            <div class="text-danger small mt-1">
+                                {{ form.email.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-warning">
+                            Enviar E-mail de Recuperação
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer text-center">
+                <small>Lembrou a senha? <a href="{% url 'login' %}">Voltar para o Login</a></small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
