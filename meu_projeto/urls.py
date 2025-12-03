@@ -9,10 +9,10 @@ urlpatterns = [
     
     
     # Login original (exercício 1)
-    path('login/', auth_views.LoginView.as_view(template_name='login.html'), name='login'),
+    #path('login/', auth_views.LoginView.as_view(template_name='login.html'), name='login'),
 
     #login do exércicio 2
-    #path('login-exercicio2/', blog_views.login_exercicio2, name='login'),
+    path('login-exercicio2/', blog_views.login_exercicio2, name='login'),
 
     # Logout 
     path('logout/', auth_views.LogoutView.as_view(template_name='logout.html'), name='logout'),

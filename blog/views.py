@@ -24,15 +24,11 @@ def signup(request):
 def profile(request):
     return render(request, 'profile.html')
 
-#Pessoa (exercicio 2)
-def lista_pessoas(request):
-    pessoas = Pessoa.objects.all()
-    return render(request, 'lista_pessoas.html', {'pessoas': pessoas})
-
 # exercicio 2
-from django.shortcuts import render, redirect
-from django.contrib.auth import authenticate, login
-from django.contrib import messages
+
+def lista_pessoas(request):
+    pessoas = Pessoa.objects.all().order_by('nome') # Pega todos ordenado por nome
+    return render(request, 'lista_pessoas.html', {'pessoas': pessoas})
 
 def login_exercicio2(request):
     if request.method == 'POST':
